@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block content %}<section class="formbox"><h1>सुरक्षित पेमेंट</h1><p>ऑर्डर {{ order.order_number }}</p><h2>{{ money(order.total_paise) }}</h2><p>Razorpay Checkout में UPI, PhonePe, Paytm, Google Pay, कार्ड और उपलब्ध अन्य तरीके दिखेंगे।</p><button id="payBtn" class="btn full">Pay Now</button><p id="payStatus" class="muted"></p></section>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script><script>
+document.getElementById('payBtn').onclick=function(){
+ const options={key:{{ razorpay_key|tojson }},amount:{{ order.total_paise }},currency:"INR",name:"SONU SHOP",description:"Order {{ order.order_number }}",order_id:{{ razorpay_order_id|tojson }},prefill:{name:{{ customer.name|tojson }},contact:{{ customer.phone|tojson }}},
+ handler:function(response){fetch("{{ url_for('payment_verify') }}",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(response)}).then(r=>r.json()).then(d=>{if(d.ok){location.href=d.redirect}else{document.getElementById('payStatus').textContent=d.message||"Payment verify नहीं हुआ";}}).catch(()=>document.getElementById('payStatus').textContent="Verification error. Support से संपर्क करें.");},
+ modal:{ondismiss:function(){document.getElementById('payStatus').textContent="Payment पूरा नहीं हुआ। आप फिर कोशिश कर सकते हैं।";}}};
+ new Razorpay(options).open();
+};
+</script>{% endblock %}

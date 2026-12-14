@@ -1,0 +1,1 @@
+{% extends "base.html" %}{% block content %}<section class="formbox"><h1>OTP सत्यापन</h1><p>+91 {{ phone }} पर भेजा गया OTP डालें।</p><form method="post"><label>6 अंकों का OTP</label><input name="otp" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required><button class="btn full">लॉगिन करें</button></form></section>{% endblock %}

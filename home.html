@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block content %}
+<section class="hero"><div><span class="eyebrow">NATURAL • HERBAL • WELLNESS</span><h1>प्रकृति से जुड़ी<br>आपकी वेलनेस शॉप</h1><p>अपने पसंदीदा आयुर्वेदिक और हर्बल प्रोडक्ट चुनें।</p><a class="btn" href="#products">प्रोडक्ट देखें</a></div><div class="hero-art">🌱</div></section>
+<div class="offer"><b>30% OFF</b> · सभी पात्र Prepaid ऑर्डर पर विशेष छूट</div>
+<h2 id="products">हमारे प्रोडक्ट</h2><div class="grid">{% for p in products %}<article class="product card"><a href="{{ url_for('product_detail',product_id=p.id) }}"><img src="{{ p.image_url or 'https://placehold.co/600x400?text=Herbal+Product' }}" alt="{{ p.name }}"><h3>{{ p.name }}</h3></a><p>{{ p.description[:105] }}{% if p.description|length>105 %}…{% endif %}</p><strong>{{ money(p.price_paise) }}</strong><div class="actions"><a class="btn secondary" href="{{ url_for('product_detail',product_id=p.id) }}">विवरण</a><form method="post" action="{{ url_for('add_cart',product_id=p.id) }}"><button class="btn">कार्ट में डालें</button></form></div></article>{% else %}<p>अभी कोई प्रोडक्ट उपलब्ध नहीं है।</p>{% endfor %}</div>
+{% endblock %}
